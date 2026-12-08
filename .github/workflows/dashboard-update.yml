@@ -30,11 +30,16 @@ jobs:
           def days_left(target):
               return (datetime.strptime(target, '%Y-%m-%d').date() - today).days
 
-          d_instabox = days_left('2026-12-01')
-          d_railway = days_left('2026-11-19')
-          d_exaone = days_left('2026-12-09')
-          d_workbuddy = days_left('2026-11-20')
+          # 到期日（2026-12-08 核实；改动到期日只改这里）
+          d_exaone = days_left('2027-01-06')
           d_amd = days_left('2026-12-13')
+          d_workbuddy = days_left('2026-12-14')
+          d_railway = days_left('2026-12-29')
+          d_packet = days_left('2026-12-16')
+          d_qoder = days_left('2026-12-10')
+          d_simular = days_left('2027-01-07')
+          d_aws = days_left('2026-12-22')
+          d_muse = days_left('2026-12-14')
 
           def probe_any(url):
               # Any HTTP response (including 404) means the server is alive.
@@ -56,11 +61,24 @@ jobs:
               except Exception:
                   return False
 
+          def probe_200_or_401(url):
+              # Kaggle Ollama 走 Bearer 代理：未带 token 时回 401，恰恰说明代理+后端在线。
+              # 只有 200（已鉴权）或 401（鉴权挑战）算在线，连接失败才算停。
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      return resp.status in (200, 401)
+              except urllib.error.HTTPError as e:
+                  return e.code in (200, 401)
+              except Exception:
+                  return False
+
           cloady_ok = probe_any('https://xray-ccbc7dlt-workspace-rbq3ey.cloady.io')
-          rw_ok = probe_any('https://railway-singbox-production.up.railway.app/') or probe_any('https://railway-singbox-sg-production.up.railway.app/')
+          rw_ok = probe_any('https://railway-singbox-production-53b17cb2.up.railway.app/')
           sup_ok = probe_any('https://unjwfadvvffhqghrfvqs.supabase.co')
           perk_ok = probe_200('https://perkradar.clark6.ccwu.cc')
-          ollama_ok = probe_200('https://ollama.clark6.ccwu.cc/')
+          ollama_ok = probe_200_or_401('https://ollama.clark6.ccwu.cc/')
+          upp_ok = probe_any('https://cs01434z-flask-perkradar-test.apps-6.websson.cloud')
 
           def badge(cls, text):
               return '<span class="badge %s">%s</span>' % (cls, text)
@@ -69,13 +87,14 @@ jobs:
           if d_railway < 0:
               railway_b = badge('off', '已停')
           elif rw_ok:
-              railway_b = badge('warn', '注意')
+              railway_b = badge('ok', '正常')
           else:
               railway_b = badge('off', '已停')
           sup_b = badge('ok', '正常') if sup_ok else badge('off', '已停')
           perk_b = badge('warn', '注意') if perk_ok else badge('off', '已停')
           kaggle_b = badge('ok', '正常') if ollama_ok else badge('off', '已停')
-          kaggle_note = '隧道在线，后端运行中' if ollama_ok else '后端已停，等 GPU 重置'
+          kaggle_note = 'T4 x2，30 小时/周；隧道在线（401 鉴权正常），后端运行中' if ollama_ok else 'T4 x2，30 小时/周；后端已停，等 GPU 重置'
+          upp_b = badge('ok', '正常') if upp_ok else badge('off', '已停')
 
           html = """<!DOCTYPE html>
           <html lang="zh-CN">
@@ -105,50 +124,76 @@ jobs:
           <h2>小弟状态</h2>
           <table>
           <tr><th>小弟</th><th>状态</th><th>额度 / 到期</th></tr>
-          <tr><td>Gemini (gemini-chat)</td><td>%s</td><td>免费，默认 gemini-3.5-flash-lite</td></tr>
+          <tr><td>Gemini (gemini-chat)</td><td>%s</td><td>免费；默认模型待核实</td></tr>
           <tr><td>OpenRouter (or-chat)</td><td>%s</td><td>免费 50 次/天</td></tr>
-          <tr><td>WorkBuddy</td><td>%s</td><td>奖励积分 2000，2026-11-20 到期（剩 %d 天）</td></tr>
-          <tr><td>EXAONE</td><td>%s</td><td>$250/月，key 2026-12-09 到期（剩 %d 天）</td></tr>
-          <tr><td>Groq</td><td>%s</td><td>免费 1000 次/天</td></tr>
-          <tr><td>ModelScope</td><td>%s</td><td>每天 250 魔粒（当天过期），长期约 92</td></tr>
-          <tr><td>AMD Token Lab</td><td>%s</td><td>10 积分，至 2026-12-13（剩 %d 天）</td></tr>
-          <tr><td>Antigravity (agy-chat)</td><td>%s</td><td>Pro 会员，周额度、每 5 小时刷新</td></tr>
+          <tr><td>WorkBuddy</td><td>%s</td><td>成长积分 400，2026-12-14 到期（剩 %d 天，Clark 定 pass 不做）；基础 500 每月 1 日发、当月底清零</td></tr>
+          <tr><td>EXAONE</td><td>%s</td><td>$250/月，key 2027-01-06 到期（剩 %d 天），12-07 已续签</td></tr>
+          <tr><td>Groq</td><td>%s</td><td>免费 1000 次/天（gpt-oss-20b）；12-14 起免费限额收紧，路由规则待更新（cue 跟进中）</td></tr>
+          <tr><td>ModelScope</td><td>%s</td><td>每天 250 魔粒（当天过期），11-26 实测属实</td></tr>
+          <tr><td>AMD Token Lab</td><td>%s</td><td>10 积分，至 2026-12-13（剩 %d 天）；12-09 提醒点延长一次至 12-28</td></tr>
+          <tr><td>Antigravity (agy-chat)</td><td>%s</td><td>Pro 会员；免费档只剩 Gemini 4 Hydrogen，默认 gemini-4-hydrogen-medium（11-30 核实）</td></tr>
+          <tr><td>Packet.ai (packet-chat)</td><td>%s</td><td>免费至 2026-12-16（剩 %d 天）；DeepSeek-V4.1-Flash-1017（1049K 上下文）等 4 模型；到期不续费，不进小弟群（12-02 验证通过）</td></tr>
+          <tr><td>Qoder (qoder-chat)</td><td>%s</td><td>300 Credits＋Pro 试用约 2026-12-10 到期（剩 %d 天，11-26 注册）</td></tr>
+          <tr><td>Today / jar (@today)</td><td>%s</td><td>Pro 试用已于 2026-12-05 到期，已退回 Free，不续费</td></tr>
+          <tr><td>Merkium (merkium-chat)</td><td>%s</td><td>免费，ganymede-1.1（11-23 领到）</td></tr>
+          <tr><td>Wabi (@wabi)</td><td>%s</td><td>MCP 已接通（11-28），第 12 路</td></tr>
+          <tr><td>Grok (grok-chat，按需)</td><td>%s</td><td>grok-4.7，不进 hub；会话约一周过期（12-01 实测通）</td></tr>
+          <tr><td>Muse（主模型）</td><td>%s</td><td>免费额度 12-07 已回，下次重置 2026-12-14（剩 %d 天）；只做质检，重活走小弟</td></tr>
           </table>
           <h2>资源状态</h2>
           <table>
           <tr><th>资源</th><th>状态</th><th>说明</th></tr>
-          <tr><td>InstaBox</td><td>%s</td><td>5 台免费，至 2026-12-01（剩 %d 天），之后只留 1 台</td></tr>
+          <tr><td>InstaBox</td><td>%s</td><td>自 12-01 只留 00jl 一台（5 台免费期已结束）</td></tr>
           <tr><td>Kaggle GPU</td><td>%s</td><td>%s</td></tr>
           <tr><td>Cloady</td><td>%s</td><td>JPN1 xray 运行中</td></tr>
-          <tr><td>Railway</td><td>%s</td><td>试用至约 11-19（剩 %d 天），到期删除项目并注销</td></tr>
-          <tr><td>Supabase</td><td>%s</td><td>免费版，1 周无活动自动暂停</td></tr>
-          <tr><td>Uppcoder</td><td>%s</td><td>Spark 免费版，Stack 空闲待命</td></tr>
-          <tr><td>AMD 开发者</td><td>%s</td><td>积分 350，L3 350/500，剩余可消耗 250</td></tr>
-          <tr><td>ModelScope GPU</td><td>%s</td><td>实例已停：Gemma 剩 13h44m，Qwen 剩 97h43m</td></tr>
-          <tr><td>Cloudflare 隧道</td><td>%s</td><td>kaggle-ollama、perkradar</td></tr>
-          <tr><td>PerkRadar</td><td>%s</td><td>在 khly 上，需唤醒才工作</td></tr>
-          <tr><td>Copilot Free</td><td>%s</td><td>已启用，编辑器侧补全</td></tr>
+          <tr><td>Railway</td><td>%s</td><td>sing-box 备用节点；试用约 2026-12-29 到期（剩 %d 天），剩 $5.00（11-29 实测）；只作备用，不进 1181/1182</td></tr>
+          <tr><td>Supabase</td><td>%s</td><td>免费版，1 周无活动自动暂停；wool_intel 每日 09:00 同步保活</td></tr>
+          <tr><td>Uppcoder</td><td>%s</td><td>Spark 免费版；perkradar-test 占位保留</td></tr>
+          <tr><td>AMD 开发者</td><td>%s</td><td>积分 350，L3 350/500，剩余可消耗 250（12-01 核实）；+375 未到账，邮件已发等回复</td></tr>
+          <tr><td>ModelScope GPU</td><td>%s</td><td>实例已停；免费额度 11-24 复查剩 85h55m，当前余量待核实</td></tr>
+          <tr><td>Cloudflare 隧道</td><td>%s</td><td>kaggle-ollama、perkradar（perkradar 隧道通、后端 502，见下行）</td></tr>
+          <tr><td>PerkRadar</td><td>%s</td><td>Altare 12-07 被前员工清空后重建，部署超时失败，health 502，等平台恢复</td></tr>
+          <tr><td>Altare</td><td>%s</td><td>12-07 前员工清空平台，Partial outage；PerkRadar 重建后部署超时，异地备份已改走 Google Drive</td></tr>
+          <tr><td>TeleAgent</td><td>%s</td><td>积分 6,200（12-02 清点，未花过）；ROCm 已停（12-03 定停）；控制台 12-03 晚已恢复</td></tr>
+          <tr><td>Simular Box</td><td>%s</td><td>MCP 授权至 2027-01-07（剩 %d 天，12-08 已续签）；cue 已问官方 v36 是否修唤醒超时，等回复</td></tr>
+          <tr><td>AWS Quick</td><td>%s</td><td>Plus 试用至 2026-12-22（剩 %d 天），每月 10 小时（12-01 重置），未绑卡</td></tr>
+          <tr><td>Miniflux 备份</td><td>%s</td><td>00jl 本地每天 12:30；异地备份走 Google Drive，12-08 12:35 中转成功</td></tr>
+          <tr><td>快充云</td><td>%s</td><td>积分 287（12-08 签到 +10，连续 14 天）</td></tr>
+          <tr><td>GratisVPS</td><td>%s</td><td>验证邮件发不出，两单均 Pending；Clark 12-02 定等站好了再说</td></tr>
+          <tr><td>Copilot Free</td><td>%s</td><td>已启用，每月 2,000 次补全</td></tr>
           <tr><td>Google Cloud 试用</td><td>%s</td><td>US$300/90 天，需绑卡，等需要时再领</td></tr>
           </table>
-          <p class="note">数据由 GitHub Actions 每 6 小时自动更新；余额类数据仍需手动更新。</p>
+          <p class="note">数据由 GitHub Actions 每 6 小时自动更新；余额类数据仍需手动更新。本页不含资金/账户余额类信息（公开页）。</p>
           </body>
           </html>
           """ % (
               updated_str,
               badge('ok', '正常'), badge('ok', '正常'),
-              badge('ok', '正常'), d_workbuddy,
-              badge('ok', '正常'), d_exaone,
+              badge('warn', '注意'), d_workbuddy,
+              badge('warn', '注意'), d_exaone,
               badge('ok', '正常'), badge('ok', '正常'),
               badge('ok', '正常'), d_amd,
               badge('ok', '正常'),
-              badge('ok', '正常'), d_instabox,
+              badge('ok', '正常'), d_packet,
+              badge('warn', '注意'), d_qoder,
+              badge('warn', '注意'),
+              badge('ok', '正常'), badge('ok', '正常'),
+              badge('ok', '正常'),
+              badge('warn', '注意'), d_muse,
+              badge('ok', '正常'),
               kaggle_b, kaggle_note,
               cloady_b,
               railway_b, d_railway,
               sup_b,
-              badge('ok', '正常'), badge('ok', '正常'),
-              badge('off', '已停'), badge('ok', '正常'),
+              upp_b,
+              badge('warn', '注意'), badge('off', '已停'),
+              badge('ok', '正常'),
               perk_b,
+              badge('off', '已停'), badge('ok', '正常'),
+              badge('warn', '注意'), d_simular,
+              badge('ok', '正常'), d_aws,
+              badge('ok', '正常'), badge('ok', '正常'),
+              badge('off', '已停'),
               badge('ok', '正常'), badge('off', '未领'),
           )
 
