@@ -22,35 +22,52 @@ tr:last-child td{border-bottom:none}
 </head>
 <body>
 <h1>AI 工作室状态看板</h1>
-<p class="updated">最后更新：2026-12-08 13:58（自动更新）</p>
+<p class="updated">最后更新：2026-12-08 16:47（手动更新；带「今早」标注的为 2026-12-04 实测，其余注明上次核实日期）</p>
+
 <h2>小弟状态</h2>
 <table>
 <tr><th>小弟</th><th>状态</th><th>额度 / 到期</th></tr>
-<tr><td>Gemini (gemini-chat)</td><td><span class="badge ok">正常</span></td><td>免费，默认 gemini-3.5-flash-lite</td></tr>
+<tr><td>Gemini (gemini-chat)</td><td><span class="badge ok">正常</span></td><td>免费；默认模型待核实</td></tr>
 <tr><td>OpenRouter (or-chat)</td><td><span class="badge ok">正常</span></td><td>免费 50 次/天</td></tr>
-<tr><td>WorkBuddy</td><td><span class="badge ok">正常</span></td><td>奖励积分 2000，2026-11-20 到期（剩 -18 天）</td></tr>
-<tr><td>EXAONE</td><td><span class="badge ok">正常</span></td><td>$250/月，key 2026-12-09 到期（剩 1 天）</td></tr>
-<tr><td>Groq</td><td><span class="badge ok">正常</span></td><td>免费 1000 次/天</td></tr>
-<tr><td>ModelScope</td><td><span class="badge ok">正常</span></td><td>每天 250 魔粒（当天过期），长期约 92</td></tr>
-<tr><td>AMD Token Lab</td><td><span class="badge ok">正常</span></td><td>10 积分，至 2026-12-13（剩 5 天）</td></tr>
-<tr><td>Antigravity (agy-chat)</td><td><span class="badge ok">正常</span></td><td>Pro 会员，周额度、每 5 小时刷新</td></tr>
+<tr><td>WorkBuddy</td><td><span class="badge warn">注意</span></td><td>成长积分 400，2026-12-14 到期（Clark 12-03 定 pass 不做）；基础 500 每月 1 日发、当月底清零</td></tr>
+<tr><td>EXAONE</td><td><span class="badge warn">注意</span></td><td>$250/月，key 2027-01-06 到期（12-07 已续签）</td></tr>
+<tr><td>Groq</td><td><span class="badge ok">正常</span></td><td>免费 1000 次/天（gpt-oss-20b）；12-14 起免费限额收紧，路由规则待更新（cue 跟进中）</td></tr>
+<tr><td>ModelScope</td><td><span class="badge ok">正常</span></td><td>每天 250 魔粒（当天过期），11-26 实测属实</td></tr>
+<tr><td>AMD Token Lab</td><td><span class="badge ok">正常</span></td><td>10 积分，至 2026-12-13；12-09 提醒点延长一次至 12-28；12-09 起 TG 初筛走 @amd</td></tr>
+<tr><td>Antigravity (agy-chat)</td><td><span class="badge ok">正常</span></td><td>Pro 会员；免费档只剩 Gemini 4 Hydrogen，默认 gemini-4-hydrogen-medium（11-30 核实）</td></tr>
+<tr><td>Packet.ai (packet-chat)</td><td><span class="badge ok">正常</span></td><td>免费至 2026-12-16；DeepSeek-V4.1-Flash-1017（1049K 上下文）等 4 模型；到期不续费，不进小弟群（12-02 验证通过）</td></tr>
+<tr><td>Qoder (qoder-chat)</td><td><span class="badge warn">注意</span></td><td>300 Credits＋Pro 试用约 2026-12-10 到期（11-26 注册）</td></tr>
+<tr><td>Today / jar (@today)</td><td><span class="badge warn">注意</span></td><td>Pro 试用已于 2026-12-05 到期，已退回 Free，不续费</td></tr>
+<tr><td>Merkium (merkium-chat)</td><td><span class="badge ok">正常</span></td><td>免费，ganymede-1.1（11-23 领到）</td></tr>
+<tr><td>Wabi (@wabi)</td><td><span class="badge ok">正常</span></td><td>MCP 已接通（11-28），第 12 路</td></tr>
+<tr><td>Grok (grok-chat，按需)</td><td><span class="badge ok">正常</span></td><td>grok-4.7，不进 hub；会话约一周过期（12-01 实测通）</td></tr>
+<tr><td>Muse（主模型）</td><td><span class="badge warn">注意</span></td><td>免费额度 12-07 18:20 已回，下次重置 12-14 18:20；只做质检，重活走小弟</td></tr>
 </table>
+
 <h2>资源状态</h2>
 <table>
 <tr><th>资源</th><th>状态</th><th>说明</th></tr>
-<tr><td>InstaBox</td><td><span class="badge ok">正常</span></td><td>5 台免费，至 2026-12-01（剩 -7 天），之后只留 1 台</td></tr>
-<tr><td>Kaggle GPU</td><td><span class="badge off">已停</span></td><td>后端已停，等 GPU 重置</td></tr>
-<tr><td>Cloady</td><td><span class="badge ok">正常</span></td><td>JPN1 xray 运行中</td></tr>
-<tr><td>Railway</td><td><span class="badge off">已停</span></td><td>试用至约 11-19（剩 -19 天），到期删除项目并注销</td></tr>
-<tr><td>Supabase</td><td><span class="badge ok">正常</span></td><td>免费版，1 周无活动自动暂停</td></tr>
-<tr><td>Uppcoder</td><td><span class="badge ok">正常</span></td><td>Spark 免费版，Stack 空闲待命</td></tr>
-<tr><td>AMD 开发者</td><td><span class="badge ok">正常</span></td><td>积分 350，L3 350/500，剩余可消耗 250</td></tr>
-<tr><td>ModelScope GPU</td><td><span class="badge off">已停</span></td><td>实例已停：Gemma 剩 13h44m，Qwen 剩 97h43m</td></tr>
-<tr><td>Cloudflare 隧道</td><td><span class="badge ok">正常</span></td><td>kaggle-ollama、perkradar</td></tr>
-<tr><td>PerkRadar</td><td><span class="badge off">已停</span></td><td>在 khly 上，需唤醒才工作</td></tr>
-<tr><td>Copilot Free</td><td><span class="badge ok">正常</span></td><td>已启用，编辑器侧补全</td></tr>
+<tr><td>InstaBox</td><td><span class="badge ok">正常</span></td><td>自 12-01 只留 00jl 一台（5 台免费期已结束）</td></tr>
+<tr><td>Kaggle GPU</td><td><span class="badge ok">正常</span></td><td>T4 x2，30 小时/周；隧道今早探测在线（401 鉴权正常），本周剩余额度待核实</td></tr>
+<tr><td>Cloady</td><td><span class="badge ok">正常</span></td><td>JPN1 xray 运行中（今早探测 404，服务在线）</td></tr>
+<tr><td>Railway</td><td><span class="badge ok">正常</span></td><td>sing-box 备用节点，今早探测在线（404，服务在线）；试用约 2026-12-29 到期，剩 $5.00（11-29 实测）；只作备用，不进 1181/1182</td></tr>
+<tr><td>Supabase</td><td><span class="badge ok">正常</span></td><td>免费版，1 周无活动自动暂停；wool_intel 每日 09:00 同步保活（今早探测 404，服务在线）</td></tr>
+<tr><td>Uppcoder</td><td><span class="badge ok">正常</span></td><td>Spark 免费版；perkradar-test 占位保留（今早探测 302，服务在线）</td></tr>
+<tr><td>AMD 开发者</td><td><span class="badge warn">注意</span></td><td>积分 350，L3 350/500，剩余可消耗 250（12-01 核实）；+375 未到账，邮件已发等回复</td></tr>
+<tr><td>ModelScope GPU</td><td><span class="badge off">已停</span></td><td>实例已停；免费额度 11-24 复查剩 85h55m，当前余量待核实</td></tr>
+<tr><td>Cloudflare 隧道</td><td><span class="badge ok">正常</span></td><td>kaggle-ollama、perkradar（perkradar 隧道通、后端 502，见下行）</td></tr>
+<tr><td>PerkRadar</td><td><span class="badge off">已停</span></td><td>502（12-08 10:00 重启未启动）；Altare 12-07 被前员工清空后重建，部署超时，等平台恢复</td></tr>
+<tr><td>Altare</td><td><span class="badge off">已停</span></td><td>12-07 前员工清空平台，Partial outage；PerkRadar 重建后部署超时，异地备份已改走 Google Drive</td></tr>
+<tr><td>TeleAgent</td><td><span class="badge ok">正常</span></td><td>积分 6,200（12-02 清点，未花过）；ROCm 已停（12-03 定停）；控制台 12-03 晚已恢复</td></tr>
+<tr><td>Simular Box</td><td><span class="badge warn">注意</span></td><td>MCP 授权至 2027-01-07（12-08 已续签）；cue 已问官方 v36 是否修唤醒超时，等回复</td></tr>
+<tr><td>AWS Quick</td><td><span class="badge ok">正常</span></td><td>Plus 试用至 2026-12-22，每月 10 小时（12-01 重置），未绑卡</td></tr>
+<tr><td>Miniflux 备份</td><td><span class="badge ok">正常</span></td><td>00jl 本地每天 12:30；异地备份走 Google Drive，12-08 12:35 中转成功</td></tr>
+<tr><td>快充云</td><td><span class="badge ok">正常</span></td><td>积分 287（12-08 签到 +10，连续 14 天）</td></tr>
+<tr><td>GratisVPS</td><td><span class="badge off">已搁置</span></td><td>验证邮件发不出，两单均 Pending；Clark 12-02 定等站好了再说</td></tr>
+<tr><td>Copilot Free</td><td><span class="badge ok">正常</span></td><td>已启用，每月 2,000 次补全</td></tr>
 <tr><td>Google Cloud 试用</td><td><span class="badge off">未领</span></td><td>US$300/90 天，需绑卡，等需要时再领</td></tr>
 </table>
-<p class="note">数据由 GitHub Actions 每 6 小时自动更新；余额类数据仍需手动更新。</p>
+
+<p class="note">数据由 Muse 手动维护更新；状态变化时同步更新本页。GitHub Actions 每 6 小时自动按同名模板重新生成本页，余额类数据仍需手动更新。本页不含资金/账户余额类信息（公开页）。</p>
 </body>
 </html>
